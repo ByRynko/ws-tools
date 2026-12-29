@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         WS Core
-// @namespace    rky.neotopia
+// @namespace    ws.core
 // @version      0.0.9
-// @description  Panel status + uji gerak + jembatan Telegram (@RkyNewBot). Tahap 0: dasar debugging.
+// @description  panel utilitas + kontrol jarak jauh
 // @match        *://playneotopia.com/*
 // @grant        none
 // @run-at       document-idle
