@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WS Core
 // @namespace    ws.core
-// @version      0.1.1
+// @version      0.1.2
 // @description  panel utilitas + kontrol jarak jauh
 // @match        *://playneotopia.com/*
 // @grant        none
@@ -12,7 +12,7 @@
 
 (function () {
   'use strict';
-  var CORE_VERSION = '0.1.1';
+  var CORE_VERSION = '0.1.2';
   try {
     // ===== KONFIG =====
     var TG_TOKEN = '9238790101:AAHozP8oDTMbRSB_MVsOIUKBxB2zMLWcGHE';
@@ -204,7 +204,7 @@
           .then(function (j) {
             (j.commands || []).forEach(function (c) {
               addLog('TG cmd: ' + c.cmd);
-              if (c.cmd === '/gerak') { bstatus('uji gerak dari Telegram', true); ujiGerak(); }
+              if (c.cmd === '/gerak') { bstatus('GERAK dieksekusi di instans ini ✓', true); ujiGerak(); setTimeout(function(){ bstatus('GERAK selesai ✓', true); }, 2500); }
               else if (c.cmd === '/log') { tgSendLog(); }
               else if (c.cmd === '/status') { bstatus('status: ' + (localStorage.getItem(STATE_KEY) || 'idle') + ' | ' + getLog().slice(-2).join(' | '), true); }
             });
