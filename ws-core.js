@@ -1,17 +1,18 @@
 // ==UserScript==
 // @name         WS Core
 // @namespace    ws.core
-// @version      0.1.0
-// @x-note       GM_VERSION dipakai untuk label panel
+// @version      0.1.1
 // @description  panel utilitas + kontrol jarak jauh
 // @match        *://playneotopia.com/*
 // @grant        none
 // @run-at       document-idle
+// @updateURL    https://raw.githubusercontent.com/ByRynko/ws-tools/main/ws-core.js
+// @downloadURL  https://raw.githubusercontent.com/ByRynko/ws-tools/main/ws-core.js
 // ==/UserScript==
 
 (function () {
   'use strict';
-  var CORE_VERSION = '0.1.0';
+  var CORE_VERSION = '0.1.1';
   try {
     // ===== KONFIG =====
     var TG_TOKEN = '9238790101:AAHozP8oDTMbRSB_MVsOIUKBxB2zMLWcGHE';
