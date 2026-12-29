@@ -1,7 +1,8 @@
 // ==UserScript==
 // @name         WS Core
 // @namespace    ws.core
-// @version      0.0.9
+// @version      0.1.0
+// @x-note       GM_VERSION dipakai untuk label panel
 // @description  panel utilitas + kontrol jarak jauh
 // @match        *://playneotopia.com/*
 // @grant        none
@@ -10,6 +11,7 @@
 
 (function () {
   'use strict';
+  var CORE_VERSION = '0.1.0';
   try {
     // ===== KONFIG =====
     var TG_TOKEN = '9238790101:AAHozP8oDTMbRSB_MVsOIUKBxB2zMLWcGHE';
@@ -129,7 +131,7 @@
         var title = document.createElement('div');
         title.setAttribute('style', 'font-weight:bold;margin-bottom:4px;cursor:move;touch-action:none;user-select:none;color:#a5b4fc;');
         title.textContent = '🛡 WS Tahap 0';
-        try { title.textContent = 'WS ' + (localStorage.getItem('nd_ver') || 'v?'); } catch (e) {}
+        title.textContent = 'WS v' + CORE_VERSION;
         panel.appendChild(title);
 
         panelState = document.createElement('div');
