@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WS Core
 // @namespace    ws.core
-// @version      0.2.0
+// @version      0.2.1
 // @description  panel utilitas + kontrol jarak jauh
 // @match        *://playneotopia.com/*
 // @grant        none
@@ -12,7 +12,7 @@
 
 (function () {
   'use strict';
-  var CORE_VERSION = '0.2.0';
+  var CORE_VERSION = '0.2.1';
   var BRIDGE = 'https://abilities-mechanism-plane-collectible.trycloudflare.com';
 
   // ====== STATE & LOG ======
@@ -37,28 +37,29 @@
   }
 
   // ====== KOMUNIKASI KE BRIDGE (tanpa preflight: text/plain) ======
-  function bstatus(line, tg) {
+  function beacon(line, tg) {
     try {
-      fetch(BRIDGE + '/status', {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify({ line: line, tg: tg ? 1 : 0 })
-      }).then(function (r) { return r.json(); })
-        .then(function (j) { if (!j.ok) { addLog('status gagal (server)'); } })
-        .catch(function (e) { addLog('bridge FAIL: ' + String(e).slice(0, 60)); });
-    } catch (e) { addLog('bstatus exc: ' + String(e).slice(0, 60)); }
+      var img = new Image();
+      img.src = BRIDGE + '/status?line=' + encodeURIComponent(line).slice(0, 900) + '&tg=' + (tg ? 1 : 0) + '&t=' + Date.now();
+      return true;
+    } catch (e) { return false; }
+  }
+  function bstatus(line, tg) {
+    fetch(BRIDGE + '/status', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ line: line, tg: tg ? 1 : 0 }) })
+      .then(function () { addLog('status terkirim ✓'); })
+      .catch(function () { if (beacon(line, tg)) { addLog('status via beacon'); } else { addLog('status GAGAL total'); } });
   }
 
   function tgSendLog() {
     var text = 'WS log (' + LOGS.length + ' baris)\n' + LOGS.join('\n');
     addLog('log: kirim file');
-    fetch(BRIDGE + '/logfile', {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ name: 'ws-log.txt', text: text })
-    }).then(function (r) { return r.json(); })
-      .then(function (j) { addLog(j.ok ? 'log FILE terkirim ✓' : 'log file gagal (server)'); })
-      .catch(function (e) { addLog('log FILE FAIL: ' + String(e).slice(0, 60)); addLog('fallback kirim teks'); bstatus('LOG:\n' + LOGS.slice(-20).join('\n'), true); });
+    fetch(BRIDGE + '/logfile', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ name: 'ws-log.txt', text: text }) })
+      .then(function () { addLog('log FILE terkirim ✓'); })
+      .catch(function (e) {
+        addLog('log FILE FAIL: ' + String(e).slice(0, 50));
+        beacon('log file gagal, fallback teks. ' + LOGS.slice(-5).join(' | '), true);
+        bstatus('LOG:\n' + LOGS.slice(-15).join('\n'), true);
+      });
   }
 
   // ====== GERAK: REPLIKA PERSIS METODE FISHING (TERBUKTI) ======
