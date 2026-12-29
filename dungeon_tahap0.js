@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Neotopia Dungeon - Tahap 0 (Panel Diagnostik)
 // @namespace    rky.neotopia
-// @version      0.0.8
+// @version      0.0.9
 // @description  Panel status + uji gerak + jembatan Telegram (@RkyNewBot). Tahap 0: dasar debugging.
 // @match        *://playneotopia.com/*
 // @grant        none
@@ -129,6 +129,7 @@
         var title = document.createElement('div');
         title.setAttribute('style', 'font-weight:bold;margin-bottom:4px;cursor:move;touch-action:none;user-select:none;color:#a5b4fc;');
         title.textContent = '🛡 Dungeon Tahap 0';
+        try { title.textContent = 'DUNGEON ' + (localStorage.getItem('nd_ver') || 'v?'); } catch (e) {}
         panel.appendChild(title);
 
         panelState = document.createElement('div');
