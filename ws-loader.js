@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WS Loader (@require)
 // @namespace    https://playneotopia.com/
-// @version      1.2
+// @version      1.4
 // @description  Memuat WS Core langsung via @require
 // @match        https://playneotopia.com/*
 // @updateURL    https://raw.githubusercontent.com/ByRynko/ws-tools/main/ws-loader.js
